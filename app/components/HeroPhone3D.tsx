@@ -11,7 +11,7 @@ const FLOATING_MONEY = [
 export function HeroPhone3D() {
   return (
     <div
-      className="relative w-[225px] sm:w-[250px] select-none"
+      className="relative w-[170px] sm:w-[225px] md:w-[250px] select-none"
       style={{ perspective: "1200px" }}
     >
       <div className="hero-phone-3d relative overflow-hidden rounded-[34px]">

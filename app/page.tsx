@@ -12,37 +12,37 @@ export default function Home() {
   return (
     <main>
       {/* Hero Section */}
-      <section className="flex flex-col items-center px-8 bg-[#3B4BFF] text-[#FFF6EC] pb-24">
-        <div className="w-full max-w-[1200px] flex flex-col gap-16">
-          <nav className="flex flex-row flex-wrap gap-4 items-center justify-between pt-8">
-            <div className="inline-flex items-center rounded-full bg-[#FFF6EC] px-5 py-2.5 shadow-[0_8px_24px_rgba(20,23,58,0.18)]">
+      <section className="flex flex-col items-center px-4 sm:px-8 bg-[#3B4BFF] text-[#FFF6EC] pb-16 sm:pb-24">
+        <div className="w-full max-w-[1200px] flex flex-col gap-10 sm:gap-16">
+          <nav className="flex flex-row flex-wrap gap-3 sm:gap-4 items-center justify-between pt-6 sm:pt-8">
+            <div className="inline-flex items-center rounded-full bg-[#FFF6EC] px-4 sm:px-5 py-2 sm:py-2.5 shadow-[0_8px_24px_rgba(20,23,58,0.18)]">
               <img
                 src="/mamamoola-site-logo.webp"
                 alt="Mama Moola"
-                className="h-10 w-auto object-contain"
+                className="h-8 sm:h-10 w-auto object-contain"
               />
             </div>
             <a
               href={JOIN_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hero-btn btn-awesome inline-block bg-[#C6F24E] text-[#14173A] font-extrabold no-underline rounded-full text-[16px] py-[14px] px-[26px]"
+              className="hero-btn btn-awesome inline-block bg-[#C6F24E] text-[#14173A] font-extrabold no-underline rounded-full text-[14px] sm:text-[16px] py-[12px] sm:py-[14px] px-[20px] sm:px-[26px]"
             >
               Join the waiting list
             </a>
           </nav>
 
-          <div className="flex flex-row flex-wrap gap-14 items-center">
+          <div className="flex flex-row flex-wrap gap-10 sm:gap-14 items-center">
             <HeroText />
 
-            <div className="flex-[1_1_400px] min-w-0 relative flex flex-row justify-center pb-12 pl-20 sm:pl-28">
+            <div className="flex-[1_1_400px] min-w-0 relative flex flex-row justify-center pb-10 sm:pb-12 pl-12 sm:pl-28">
               <div className="pointer-events-none absolute -inset-4 rounded-[64px] bg-[#C6F24E]/15 blur-2xl" />
               <img
                 src="/images/hero-mum-baby.jpg"
                 alt="A mum on her laptop with her baby"
-                className="hero-photo-reveal relative w-full max-w-[520px] h-[560px] object-cover rounded-[48px] shadow-2xl"
+                className="hero-photo-reveal relative w-full max-w-[520px] h-[360px] sm:h-[460px] md:h-[560px] object-cover rounded-[32px] sm:rounded-[48px] shadow-2xl"
               />
-              <div className="absolute -left-2 sm:-left-6 bottom-0 z-10">
+              <div className="absolute -left-1 sm:-left-6 bottom-0 z-10">
                 <HeroPhone3D />
               </div>
             </div>
@@ -51,7 +51,7 @@ export default function Home() {
       </section>
 
       {/* Start Planning Section */}
-      <section className="flex flex-col items-center px-8 pt-16 pb-2">
+      <section className="flex flex-col items-center px-4 sm:px-8 pt-12 sm:pt-16 pb-2">
         <div className="w-full max-w-[1200px] flex flex-col gap-6">
           <div className="flex flex-col gap-5">
             <MotionReveal variant="fade-up" className="flex flex-col gap-4 items-start">
@@ -71,10 +71,10 @@ export default function Home() {
       </section>
 
       {/* Guardian Circle Section */}
-      <section className="flex flex-col items-center px-8 pt-[72px] pb-0">
+      <section className="flex flex-col items-center px-4 sm:px-8 pt-12 sm:pt-[72px] pb-0">
         <MotionReveal
           variant="fade-up"
-          className="w-full max-w-[1200px] bg-[#C6F24E] text-[#14173A] rounded-[56px] border-2 border-[#14173A]/10 shadow-[0_24px_60px_rgba(20,23,58,0.12)] flex flex-row flex-wrap overflow-hidden items-center"
+          className="w-full max-w-[1200px] bg-[#C6F24E] text-[#14173A] rounded-[32px] sm:rounded-[56px] border-2 border-[#14173A]/10 shadow-[0_24px_60px_rgba(20,23,58,0.12)] flex flex-row flex-wrap overflow-hidden items-center"
         >
           <div className="flex-[1_1_420px] min-w-0 p-[clamp(28px,4vw,48px)] flex flex-col gap-5 justify-center items-start">
             <h2 className="font-display-lower m-0 text-[clamp(36px,4.5vw,68px)] leading-[0.98]">
@@ -108,10 +108,10 @@ export default function Home() {
       </section>
 
       {/* Child's Wealth Calculator Section */}
-      <section className="flex flex-col items-center px-8 py-[72px]">
+      <section className="flex flex-col items-center px-4 sm:px-8 py-12 sm:py-[72px]">
         <MotionReveal
           variant="fade-up"
-          className="w-full max-w-[1200px] bg-[#3B4BFF] text-[#FFF6EC] rounded-[56px] flex flex-row flex-wrap overflow-hidden"
+          className="w-full max-w-[1200px] bg-[#3B4BFF] text-[#FFF6EC] rounded-[32px] sm:rounded-[56px] flex flex-row flex-wrap overflow-hidden"
         >
           <MotionReveal
             variant="fade-right"
@@ -148,7 +148,7 @@ export default function Home() {
       </section>
 
       {/* From Our Founder Section */}
-      <section className="flex flex-col items-center px-8 bg-[#3B4BFF] py-14">
+      <section className="flex flex-col items-center px-4 sm:px-8 bg-[#3B4BFF] py-12 sm:py-14">
         <div className="w-full max-w-[1100px] flex flex-col gap-8 text-[#FFF6EC]">
           <div className="flex flex-row flex-wrap gap-y-8 gap-x-12 items-center">
             <MotionReveal variant="zoom-in" delay={0.05} className="flex-[0_1_340px] w-full max-w-[340px]">
@@ -215,13 +215,13 @@ export default function Home() {
       {/* Join Waitlist Section */}
       <section
         id="join"
-        className="flex flex-col items-center px-8 pt-[88px] pb-[112px]"
+        className="flex flex-col items-center px-4 sm:px-8 pt-12 sm:pt-[88px] pb-16 sm:pb-[112px]"
       >
         <MotionReveal
           variant="fade-up"
-          className="w-full max-w-[1200px] bg-[#C6F24E] rounded-[56px] border-2 border-[#14173A]/10 shadow-[0_24px_60px_rgba(20,23,58,0.12)] flex flex-row flex-wrap overflow-hidden"
+          className="w-full max-w-[1200px] bg-[#C6F24E] rounded-[32px] sm:rounded-[56px] border-2 border-[#14173A]/10 shadow-[0_24px_60px_rgba(20,23,58,0.12)] flex flex-row flex-wrap overflow-hidden"
         >
-          <div className="flex-[1_1_420px] min-w-0 p-10 sm:p-16 flex flex-col gap-6 justify-center">
+          <div className="flex-[1_1_420px] min-w-0 p-6 sm:p-16 flex flex-col gap-5 sm:gap-6 justify-center">
             <h2 className="font-display-lower m-0 text-[clamp(40px,5vw,72px)] leading-[0.98]">
               Be first to know.
             </h2>
@@ -233,7 +233,7 @@ export default function Home() {
               No spam – unsubscribe anytime
             </p>
           </div>
-          <div className="flex-[1_1_360px] min-w-0 min-h-[420px] flex overflow-hidden">
+          <div className="flex-[1_1_360px] min-w-0 min-h-[260px] sm:min-h-[420px] flex overflow-hidden">
             <img
               src="/images/join-dad-child.jpg"
               alt="A child on their dad's shoulders"
@@ -244,7 +244,7 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="flex flex-col items-center px-8 bg-[#14173A] text-[#FFF6EC] pt-16 pb-10">
+      <footer className="flex flex-col items-center px-4 sm:px-8 bg-[#14173A] text-[#FFF6EC] pt-12 sm:pt-16 pb-10">
         <MotionReveal
           variant="fade-up"
           className="w-full max-w-[1200px] flex flex-col gap-10"

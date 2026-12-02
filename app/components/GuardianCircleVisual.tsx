@@ -3,7 +3,7 @@
 export function GuardianCircleVisual() {
   return (
     <div
-      className="relative w-full max-w-[440px] h-[430px]"
+      className="relative w-full max-w-[440px] h-[340px] sm:h-[430px]"
       style={{ perspective: "1200px" }}
     >
       <img

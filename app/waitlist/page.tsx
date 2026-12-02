@@ -44,7 +44,7 @@ function StatCounter({ target }: { target: number }) {
       initial={{ scale: 0.7, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ type: "spring", stiffness: 220, damping: 16, delay: 0.2 }}
-      className="font-display-lower text-[76px] leading-none shrink-0 tabular-nums"
+      className="font-display-lower text-[56px] sm:text-[76px] leading-none shrink-0 tabular-nums"
     >
       {val}%
     </motion.span>
