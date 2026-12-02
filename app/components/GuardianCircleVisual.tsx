@@ -1,0 +1,41 @@
+"use client";
+
+export function GuardianCircleVisual() {
+  return (
+    <div
+      className="relative w-full max-w-[440px] h-[430px]"
+      style={{ perspective: "1200px" }}
+    >
+      <img
+        src="/images/guardian-grandma-baby.jpg"
+        alt="Grandmother kissing her grandchild"
+        className="absolute right-0 top-0 w-[68%] h-full object-cover object-[60%_40%] rounded-[36px] block shadow-[0_24px_48px_rgba(20,23,58,0.22)]"
+      />
+      <div className="mm-phone-3d absolute left-0 bottom-0 w-[46%] z-10 overflow-hidden rounded-[24px]">
+        <div className="hero-phone-sheen pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-transparent via-white/35 to-transparent z-20" />
+        <img
+          src="/images/guardian-pots-screen.png"
+          alt="Mama Moola pots screen"
+          className="w-full h-auto block drop-shadow-[16px_24px_34px_rgba(20,23,58,0.38)]"
+        />
+      </div>
+      <div className="mm-badge-float absolute top-5 right-0 md:right-[-60px] z-20 bg-[#FFF6EC] text-[#14173A] border-[1.5px] border-[#14173A] rounded-[16px] py-[7px] pr-3 pl-[7px] flex flex-row items-center gap-[9px] w-[240px] max-w-[92%] shadow-md">
+        <span className="font-display-lower flex-none w-[30px] h-[30px] rounded-[9px] bg-[#3B4BFF] text-[#C6F24E] flex items-center justify-center text-[20px] leading-none">
+          £
+        </span>
+        <span className="flex flex-col gap-[1px] min-w-0 flex-1">
+          <span className="flex flex-row justify-between text-[11px] font-medium text-[#5B5F86]">
+            <span>MAMA MOOLA</span>
+            <span>now</span>
+          </span>
+          <span className="font-extrabold text-[13px] leading-[1.2] whitespace-nowrap">
+            Nana just sent £25
+          </span>
+          <span className="text-[11px] font-medium text-[#2B2F5C] whitespace-nowrap">
+            to your stroller pot
+          </span>
+        </span>
+      </div>
+    </div>
+  );
+}
