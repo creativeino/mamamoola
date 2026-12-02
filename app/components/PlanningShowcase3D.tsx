@@ -2,6 +2,50 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+function AnimatedNumber({
+  target,
+  prefix = "",
+  suffix = "",
+  decimals = 0,
+  duration = 950,
+}: {
+  target: number;
+  prefix?: string;
+  suffix?: string;
+  decimals?: number;
+  duration?: number;
+}) {
+  const [val, setVal] = useState(0);
+
+  useEffect(() => {
+    const start = performance.now();
+    let raf = 0;
+
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setVal(target * eased);
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, duration]);
+
+  const formatted =
+    decimals > 0
+      ? val.toFixed(decimals)
+      : Math.round(val).toLocaleString("en-GB");
+
+  return (
+    <span className="tabular-nums">
+      {prefix}
+      {formatted}
+      {suffix}
+    </span>
+  );
+}
+
 interface Stage {
   num: string;
   pillLabel: string;
@@ -202,11 +246,15 @@ export function PlanningShowcase3D() {
                   <div className="mm-anim-in mm-d2 bg-[#B9A6FF] rounded-[20px] p-3.5 text-[#14173A]">
                     <div className="flex justify-between text-[11px] font-bold opacity-80">
                       <span>ACTIVE GOAL</span>
-                      <span>76%</span>
+                      <span>
+                        <AnimatedNumber target={76} suffix="%" />
+                      </span>
                     </div>
                     <div className="flex justify-between items-baseline mt-0.5">
                       <span className="text-[16px] font-extrabold">Bugaboo Pram</span>
-                      <span className="text-[13px] font-extrabold">£380 / £500</span>
+                      <span className="text-[13px] font-extrabold">
+                        <AnimatedNumber target={380} prefix="£" /> / £500
+                      </span>
                     </div>
                     <div className="h-[9px] bg-[#14173A]/15 rounded-full overflow-hidden mt-2">
                       <div className="mm-bar-fill h-full rounded-full bg-[#3B4BFF]" />
@@ -253,7 +301,7 @@ export function PlanningShowcase3D() {
                   <div className="mm-anim-in mm-d1 flex justify-between items-center">
                     <span className="font-display-lower text-[20px]">Discounts</span>
                     <span className="bg-[#C6F24E] text-[#14173A] text-[11px] font-extrabold px-2.5 py-1 rounded-full">
-                      £142 saved
+                      <AnimatedNumber target={142} prefix="£" suffix=" saved" />
                     </span>
                   </div>
                   <button
@@ -315,7 +363,7 @@ export function PlanningShowcase3D() {
                       Child&rsquo;s wealth
                     </span>
                     <span className="bg-[#C6F24E] text-[#14173A] text-[11px] font-extrabold px-2.5 py-1 rounded-full">
-                      +12.4%
+                      <AnimatedNumber target={12.4} prefix="+" suffix="%" decimals={1} />
                     </span>
                   </div>
                   <button
@@ -327,7 +375,7 @@ export function PlanningShowcase3D() {
                       Projected at age 18
                     </div>
                     <div className="text-[28px] font-extrabold mt-0.5 text-[#C6F24E]">
-                      £14,820
+                      <AnimatedNumber target={14820} prefix="£" duration={1100} />
                     </div>
                     <svg
                       viewBox="0 0 220 70"
