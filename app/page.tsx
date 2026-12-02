@@ -24,8 +24,6 @@ export default function Home() {
             </div>
             <a
               href={JOIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
               className="hero-btn btn-awesome inline-block bg-[#C6F24E] text-[#14173A] font-extrabold no-underline rounded-full text-[14px] sm:text-[16px] py-[12px] sm:py-[14px] px-[20px] sm:px-[26px]"
             >
               Join the waiting list
@@ -89,8 +87,6 @@ export default function Home() {
             </p>
             <a
               href={JOIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
               className="btn-awesome inline-block bg-[#3B4BFF] text-[#FFF6EC] font-extrabold no-underline rounded-full text-[18px] py-[18px] px-7 whitespace-nowrap"
             >
               Join the waiting list
@@ -129,8 +125,6 @@ export default function Home() {
             </p>
             <a
               href={JOIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
               className="hero-btn btn-awesome inline-block bg-[#C6F24E] text-[#14173A] font-extrabold no-underline rounded-full text-[18px] py-[18px] px-7 whitespace-nowrap"
             >
               Join the waiting list
