@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
+import { SmoothScroll } from "./components/SmoothScroll";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -28,9 +29,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${figtree.variable} scroll-smooth antialiased`}
+      className={`${bricolage.variable} ${figtree.variable} antialiased`}
     >
       <body className="min-h-screen bg-[#FFF6EC] text-[#14173A] font-sans">
+        <SmoothScroll />
         {children}
       </body>
     </html>
