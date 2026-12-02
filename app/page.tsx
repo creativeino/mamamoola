@@ -1,3 +1,4 @@
+import { GsapScrollText } from "./components/GsapScrollText";
 import { GuardianCircleVisual } from "./components/GuardianCircleVisual";
 import { HeroPhone3D } from "./components/HeroPhone3D";
 import { HeroText } from "./components/HeroText";
@@ -11,6 +12,7 @@ const JOIN_URL = "/waitlist";
 export default function Home() {
   return (
     <main>
+      <GsapScrollText />
       {/* Hero Section */}
       <section className="flex flex-col items-center px-4 sm:px-8 bg-[#3B4BFF] text-[#FFF6EC] pb-16 sm:pb-24">
         <div className="w-full max-w-[1200px] flex flex-col gap-10 sm:gap-16">
@@ -53,10 +55,10 @@ export default function Home() {
         <div className="w-full max-w-[1200px] flex flex-col gap-6">
           <div className="flex flex-col gap-5">
             <MotionReveal variant="fade-up" className="flex flex-col gap-4 items-start">
-              <h2 className="font-display-lower m-0 text-[clamp(34px,4.2vw,60px)] leading-none text-balance text-[#14173A] md:whitespace-nowrap">
+              <h2 data-gsap-heading className="font-display-lower m-0 text-[clamp(34px,4.2vw,60px)] leading-none text-balance text-[#14173A] md:whitespace-nowrap">
                 Start planning before baby arrives.
               </h2>
-              <p className="m-0 text-[22px] leading-[1.35] font-medium text-[#2B2F5C]">
+              <p data-gsap-subtext className="m-0 text-[22px] leading-[1.35] font-medium text-[#2B2F5C]">
                 From as early as 5 weeks pregnant.
               </p>
             </MotionReveal>
@@ -75,12 +77,12 @@ export default function Home() {
           className="w-full max-w-[1200px] bg-[#C6F24E] text-[#14173A] rounded-[32px] sm:rounded-[56px] border-2 border-[#14173A]/10 shadow-[0_24px_60px_rgba(20,23,58,0.12)] flex flex-row flex-wrap overflow-hidden items-center"
         >
           <div className="flex-[1_1_420px] min-w-0 p-[clamp(28px,4vw,48px)] flex flex-col gap-5 justify-center items-start">
-            <h2 className="font-display-lower m-0 text-[clamp(36px,4.5vw,68px)] leading-[0.98]">
+            <h2 data-gsap-heading className="font-display-lower m-0 text-[clamp(36px,4.5vw,68px)] leading-[0.98]">
               Your
               <br />
               <span className="whitespace-nowrap">Guardian Circle</span>
             </h2>
-            <p className="m-0 text-[22px] leading-[1.35] font-medium max-w-[480px]">
+            <p data-gsap-subtext className="m-0 text-[22px] leading-[1.35] font-medium max-w-[480px]">
               You set up pots for what you actually need. Family and friends give
               towards them. The Guardian Circle doesn&rsquo;t need the app, just
               an invite link.
@@ -114,12 +116,12 @@ export default function Home() {
             delay={0.1}
             className="flex-[1_1_420px] min-w-0 p-[clamp(32px,5vw,64px)] flex flex-col gap-6 justify-center items-start"
           >
-            <h2 className="font-display-lower m-0 text-[clamp(40px,5vw,72px)] leading-[0.98]">
+            <h2 data-gsap-heading className="font-display-lower m-0 text-[clamp(40px,5vw,72px)] leading-[0.98]">
               Your
               <br />
               child&rsquo;s wealth
             </h2>
-            <p className="m-0 text-[22px] leading-[1.35] font-medium">
+            <p data-gsap-subtext className="m-0 text-[22px] leading-[1.35] font-medium">
               Contributions from family add up and grow for years. See what your
               child&rsquo;s wealth could grow to.
             </p>
@@ -153,13 +155,13 @@ export default function Home() {
               />
             </MotionReveal>
             <MotionReveal variant="fade-up" delay={0.12} className="flex-[1_1_420px] min-w-0 flex flex-col gap-5 items-start">
-              <h2 className="font-display-lower m-0 text-[clamp(44px,6vw,84px)] leading-[0.98] text-[#C6F24E]">
+              <h2 data-gsap-heading className="font-display-lower m-0 text-[clamp(44px,6vw,84px)] leading-[0.98] text-[#C6F24E]">
                 From our founder
               </h2>
-              <p className="font-display-lower m-0 text-[clamp(24px,2.8vw,36px)] leading-[1.1] text-balance border-l-4 border-[#C6F24E] pl-4">
+              <p data-gsap-subtext className="font-display-lower m-0 text-[clamp(24px,2.8vw,36px)] leading-[1.1] text-balance border-l-4 border-[#C6F24E] pl-4">
                 &ldquo;On maternity leave I felt financially disempowered&rdquo;
               </p>
-              <p className="m-0 text-[19px] leading-[1.5] font-medium max-w-[560px]">
+              <p data-gsap-subtext className="m-0 text-[19px] leading-[1.5] font-medium max-w-[560px]">
                 Having a baby was one of the biggest changes of my life. I was
                 overwhelmed, and money added to the strain. Family and friends
                 gave so generously, but not always what we needed. So I&rsquo;m
@@ -216,10 +218,10 @@ export default function Home() {
           className="w-full max-w-[1200px] bg-[#C6F24E] rounded-[32px] sm:rounded-[56px] border-2 border-[#14173A]/10 shadow-[0_24px_60px_rgba(20,23,58,0.12)] flex flex-row flex-wrap overflow-hidden"
         >
           <div className="flex-[1_1_420px] min-w-0 p-6 sm:p-16 flex flex-col gap-5 sm:gap-6 justify-center">
-            <h2 className="font-display-lower m-0 text-[clamp(40px,5vw,72px)] leading-[0.98]">
+            <h2 data-gsap-heading className="font-display-lower m-0 text-[clamp(40px,5vw,72px)] leading-[0.98]">
               Be first to know.
             </h2>
-            <p className="m-0 text-[22px] leading-[1.35] font-medium">
+            <p data-gsap-subtext className="m-0 text-[22px] leading-[1.35] font-medium">
               Join the waiting list and we&apos;ll tell you the moment we open.
             </p>
             <WaitlistForm />
