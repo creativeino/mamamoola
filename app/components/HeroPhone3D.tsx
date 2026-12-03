@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import type { MouseEvent } from "react";
 
 const FLOATING_MONEY = [
   { label: "+£50", delay: 0, right: -10, top: "22%" },
@@ -9,12 +10,37 @@ const FLOATING_MONEY = [
 ];
 
 export function HeroPhone3D() {
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const smoothX = useSpring(mouseX, { stiffness: 180, damping: 20 });
+  const smoothY = useSpring(mouseY, { stiffness: 180, damping: 20 });
+
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], [10, -10]);
+
+  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
+    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
   return (
     <div
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
       className="relative w-[170px] sm:w-[225px] md:w-[250px] select-none"
       style={{ perspective: "1200px" }}
     >
-      <div className="hero-phone-3d relative overflow-hidden rounded-[34px]">
+      <motion.div
+        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+        className="hero-phone-3d relative overflow-hidden rounded-[34px]"
+      >
         <img
           src="/images/hero-family-gifts-screen.png"
           alt="Mama Moola family gifts screen"
@@ -23,7 +49,7 @@ export function HeroPhone3D() {
         <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[34px]">
           <div className="hero-phone-sheen absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent" />
         </div>
-      </div>
+      </motion.div>
 
       {FLOATING_MONEY.map((item) => (
         <motion.div

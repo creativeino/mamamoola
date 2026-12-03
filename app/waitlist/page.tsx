@@ -54,17 +54,12 @@ function StatCounter({ target }: { target: number }) {
 function WaitlistContent() {
   const searchParams = useSearchParams();
   const [firstName, setFirstName] = useState("");
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(() => (searchParams.get("email") || "").trim());
   const [selectedStages, setSelectedStages] = useState<string[]>([]);
   const [moneyWorry, setMoneyWorry] = useState("");
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
-
-  useEffect(() => {
-    const prefill = (searchParams.get("email") || "").trim();
-    if (prefill) setEmail(prefill);
-  }, [searchParams]);
 
   const toggleStage = (val: string) => {
     setSelectedStages((prev) =>

@@ -1,4 +1,5 @@
 import { GsapScrollText } from "./components/GsapScrollText";
+import { ScrollProgressBar } from "./components/ScrollProgressBar";
 import { GuardianCircleVisual } from "./components/GuardianCircleVisual";
 import { HeroPhone3D } from "./components/HeroPhone3D";
 import { HeroText } from "./components/HeroText";
@@ -12,6 +13,7 @@ const JOIN_URL = "/waitlist";
 export default function Home() {
   return (
     <main>
+      <ScrollProgressBar />
       <GsapScrollText />
       {/* Hero Section */}
       <section className="flex flex-col items-center px-4 sm:px-8 bg-[#3B4BFF] text-[#FFF6EC] pb-16 sm:pb-24">

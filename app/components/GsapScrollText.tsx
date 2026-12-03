@@ -109,6 +109,26 @@ export function GsapScrollText() {
           }
         );
       });
+
+      const batchEls = gsap.utils.toArray<HTMLElement>("[data-gsap-batch]");
+      if (batchEls.length) {
+        gsap.set(batchEls, { y: 36, opacity: 0 });
+        ScrollTrigger.batch(batchEls, {
+          interval: 0.1,
+          batchMax: 3,
+          start: "top 88%",
+          once: true,
+          onEnter: (batch) =>
+            gsap.to(batch, {
+              opacity: 1,
+              y: 0,
+              duration: 0.65,
+              stagger: 0.12,
+              ease: "power3.out",
+              clearProps: "transform",
+            }),
+        });
+      }
     });
 
     return () => ctx.revert();

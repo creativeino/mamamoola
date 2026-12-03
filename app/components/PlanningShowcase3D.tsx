@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { MouseEvent } from "react";
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 
 function AnimatedNumber({
   target,
@@ -119,13 +121,32 @@ export function PlanningShowcase3D() {
   const [appliedPerks, setAppliedPerks] = useState<Record<string, boolean>>({});
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const cardX = useMotionValue(0);
+  const cardY = useMotionValue(0);
+  const smoothCardX = useSpring(cardX, { stiffness: 180, damping: 22 });
+  const smoothCardY = useSpring(cardY, { stiffness: 180, damping: 22 });
+  const cardRotateY = useTransform(smoothCardX, [-0.5, 0.5], [-6, 6]);
+  const cardRotateX = useTransform(smoothCardY, [-0.5, 0.5], [6, -6]);
+
+  const handleCardMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    cardX.set((e.clientX - rect.left) / rect.width - 0.5);
+    cardY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handleCardMouseLeave = () => {
+    cardX.set(0);
+    cardY.set(0);
+  };
+
   const stage = STAGES[stageIdx];
 
   const triggerNotch = useCallback(() => {
-    setNotchExpanded(false);
+    const t0 = setTimeout(() => setNotchExpanded(false), 0);
     const t1 = setTimeout(() => setNotchExpanded(true), 120);
     const t2 = setTimeout(() => setNotchExpanded(false), 3200);
     return () => {
+      clearTimeout(t0);
       clearTimeout(t1);
       clearTimeout(t2);
     };
@@ -462,15 +483,22 @@ export function PlanningShowcase3D() {
                 onClick={() => goTo(idx)}
                 className={`relative overflow-hidden font-extrabold text-[14px] px-5 py-2.5 rounded-full border-2 border-[#14173A] cursor-pointer transition-all duration-250 ${
                   isActive
-                    ? "bg-[#14173A] text-[#FFF6EC] -translate-y-0.5 shadow-[0_8px_18px_rgba(20,23,58,0.18)]"
+                    ? "text-[#FFF6EC] -translate-y-0.5 shadow-[0_8px_18px_rgba(20,23,58,0.18)]"
                     : "bg-[#FFF6EC] text-[#14173A] hover:bg-[#14173A]/8 hover:-translate-y-0.5"
                 }`}
               >
-                {s.pillLabel}
+                {isActive && (
+                  <motion.span
+                    layoutId="activeStagePill"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 bg-[#14173A] -z-10"
+                  />
+                )}
+                <span className="relative z-10">{s.pillLabel}</span>
                 {isActive && autoPlay && (
                   <span
                     key={stageIdx}
-                    className="mm-pill-bar-run absolute bottom-0 left-0 h-[3px] bg-[#C6F24E]"
+                    className="mm-pill-bar-run absolute bottom-0 left-0 h-[3px] bg-[#C6F24E] z-10"
                   />
                 )}
               </button>
@@ -479,31 +507,72 @@ export function PlanningShowcase3D() {
         </div>
 
         {/* Text Card */}
-        <div
-          className="relative overflow-hidden rounded-[36px] p-8 sm:p-10 w-full min-h-[280px] flex flex-col justify-between gap-5 shadow-[0_24px_54px_rgba(20,23,58,0.12)] border-2 border-[#14173A]/10 transition-colors duration-450"
-          style={{ background: stage.bg, color: stage.color }}
-        >
+        <div style={{ perspective: "1200px" }} className="w-full">
+          <motion.div
+            onMouseMove={handleCardMouseMove}
+            onMouseLeave={handleCardMouseLeave}
+            style={{
+              background: stage.bg,
+              color: stage.color,
+              rotateX: cardRotateX,
+              rotateY: cardRotateY,
+              transformStyle: "preserve-3d",
+            }}
+            className="relative overflow-hidden rounded-[36px] p-8 sm:p-10 w-full min-h-[280px] flex flex-col justify-between gap-5 shadow-[0_24px_54px_rgba(20,23,58,0.12)] border-2 border-[#14173A]/10 transition-colors duration-450"
+          >
           <div className="absolute right-7 top-4 text-[96px] font-extrabold opacity-10 leading-none pointer-events-none select-none">
             {stage.num}
           </div>
 
-          <div className="flex flex-col gap-3 relative z-[1]">
-            <span
-              className={`self-start text-[11px] font-extrabold uppercase tracking-[0.08em] px-3 py-1 rounded-full ${
-                stageIdx === 2
-                  ? "bg-white/15 text-[#C6F24E]"
-                  : "bg-[#14173A]/10 text-[#14173A]"
-              }`}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={stage.num}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              variants={{
+                hidden: {},
+                visible: { transition: { staggerChildren: 0.1 } },
+                exit: { transition: { staggerChildren: 0.04, staggerDirection: -1 } },
+              }}
+              className="flex flex-col gap-3 relative z-[1]"
             >
-              Step {stage.num} of 03
-            </span>
-            <h3 className="font-display-lower m-0 text-[clamp(34px,4vw,52px)] leading-[0.98]">
-              {stage.title}
-            </h3>
-            <p className="m-0 text-[18px] sm:text-[19px] leading-[1.45] font-medium">
-              {stage.desc}
-            </p>
-          </div>
+              <motion.span
+                variants={{
+                  hidden: { opacity: 0, y: 14, scale: 0.9 },
+                  visible: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 320, damping: 24 } },
+                  exit: { opacity: 0, y: -10, transition: { duration: 0.16 } },
+                }}
+                className={`self-start text-[11px] font-extrabold uppercase tracking-[0.08em] px-3 py-1 rounded-full ${
+                  stageIdx === 2
+                    ? "bg-white/15 text-[#C6F24E]"
+                    : "bg-[#14173A]/10 text-[#14173A]"
+                }`}
+              >
+                Step {stage.num} of 03
+              </motion.span>
+              <motion.h3
+                variants={{
+                  hidden: { opacity: 0, y: 28, filter: "blur(8px)" },
+                  visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
+                  exit: { opacity: 0, y: -16, filter: "blur(6px)", transition: { duration: 0.2 } },
+                }}
+                className="font-display-lower m-0 text-[clamp(34px,4vw,52px)] leading-[0.98]"
+              >
+                {stage.title}
+              </motion.h3>
+              <motion.p
+                variants={{
+                  hidden: { opacity: 0, y: 20, filter: "blur(6px)" },
+                  visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } },
+                  exit: { opacity: 0, y: -12, filter: "blur(4px)", transition: { duration: 0.18 } },
+                }}
+                className="m-0 text-[18px] sm:text-[19px] leading-[1.45] font-medium"
+              >
+                {stage.desc}
+              </motion.p>
+            </motion.div>
+          </AnimatePresence>
 
           <div className="flex flex-col gap-3 relative z-[1]">
             <div className="flex gap-2 flex-wrap">
@@ -527,6 +596,7 @@ export function PlanningShowcase3D() {
               </p>
             )}
           </div>
+          </motion.div>
         </div>
 
         {/* Controls */}
